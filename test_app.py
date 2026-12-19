@@ -77,5 +77,12 @@ def test_requires_webhook_secret_at_startup(monkeypatch):
         pass
 
 
-def test_ci_gate_demo():
-    assert 1 == 2
+def test_rejects_wrong_signature(client):
+    body = b'{"message_id":"message-2","status":"sent"}'
+    response = client.post(
+        "/webhook",
+        content=body,
+        headers={"X-Signature-256": "sha256=" + "0" * 64},
+    )
+    assert response.status_code == 401
+    assert client.get("/status/message-2").status_code == 404
