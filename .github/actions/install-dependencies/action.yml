@@ -1,0 +1,9 @@
+name: Install Python dependencies
+description: Install the project's Python requirements
+
+runs:
+  using: composite
+  steps:
+    - name: Install dependencies
+      shell: bash
+      run: python -m pip install -r requirements.txt
