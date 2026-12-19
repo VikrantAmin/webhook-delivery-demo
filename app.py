@@ -59,7 +59,8 @@ async def receive_webhook(
 def get_status(message_id: str):
     with sqlite3.connect(app.state.database_path) as connection:
         result = connection.execute(
-            f"SELECT status FROM delivery_statuses WHERE message_id = '{message_id}'"
+            "SELECT status FROM delivery_statuses WHERE message_id = ?",
+            (message_id,),
         ).fetchone()
     if result is None:
         raise HTTPException(status_code=404, detail="Message not found")
