@@ -75,3 +75,7 @@ def test_requires_webhook_secret_at_startup(monkeypatch):
         TestClient(app),
     ):
         pass
+
+
+def test_ci_gate_demo():
+    assert 1 == 2
