@@ -60,6 +60,9 @@ jobs:
           path: test-results.xml
           if-no-files-found: warn
 
+  reusable-test:
+    uses: ./.github/workflows/reusable-tests.yml
+
   dependency-review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
