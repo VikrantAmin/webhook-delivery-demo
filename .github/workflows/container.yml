@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  IMAGE_NAME: ghcr.io/vikrantamin/webhook-delivery-demo
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -40,7 +43,7 @@ jobs:
           context: .
           load: ${{ github.event_name == 'pull_request' }}
           push: ${{ github.event_name != 'pull_request' }}
-          tags: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+          tags: ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
 
       - name: Smoke test pull request image
         if: github.event_name == 'pull_request'
@@ -48,7 +51,7 @@ jobs:
           docker run --detach --name webhook-demo \
             --publish 127.0.0.1:18000:8000 \
             --env WEBHOOK_SECRET=container-test-secret \
-            ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
           for attempt in {1..10}; do
             if curl --fail --silent http://127.0.0.1:18000/docs >/dev/null; then
               exit 0
@@ -62,6 +65,6 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/attest@v4
         with:
-          subject-name: ghcr.io/${{ github.repository }}
+          subject-name: ${{ env.IMAGE_NAME }}
           subject-digest: ${{ steps.image.outputs.digest }}
           push-to-registry: true
