@@ -38,7 +38,7 @@ jobs:
 
       - name: Build and optionally push image
         id: image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: ${{ github.event_name == 'pull_request' }}
